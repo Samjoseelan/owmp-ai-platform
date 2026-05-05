@@ -1,0 +1,8 @@
+export const mockDocuments = [
+  { _id: 'd1', name: 'John_Doe_NDA_Signed.pdf', originalName: 'John_Doe_NDA_Signed.pdf', size: '2.4 MB', category: 'NDA', user: { _id: 'u1', name: 'John Doe' }, uploadedBy: { _id: 'u1', name: 'John Doe' }, createdAt: '2026-01-16T10:00:00Z', status: 'approved' },
+  { _id: 'd2', name: 'John_Doe_ID_Proof.jpg', originalName: 'John_Doe_ID_Proof.jpg', size: '1.1 MB', category: 'ID Proof', user: { _id: 'u1', name: 'John Doe' }, uploadedBy: { _id: 'u1', name: 'John Doe' }, createdAt: '2026-01-16T10:05:00Z', status: 'approved' },
+  { _id: 'd3', name: 'Jessica_Wong_OfferLetter.pdf', originalName: 'Jessica_Wong_OfferLetter.pdf', size: '3.5 MB', category: 'Offer Letter', user: { _id: 'u5', name: 'Jessica Wong' }, uploadedBy: { _id: 'u2', name: 'Sarah Jenkins' }, createdAt: '2026-01-25T14:30:00Z', status: 'approved' },
+  { _id: 'd4', name: 'Alex_Rivera_NDA.pdf', originalName: 'Alex_Rivera_NDA.pdf', size: '1.8 MB', category: 'NDA', user: { _id: 'u6', name: 'Alex Rivera' }, uploadedBy: { _id: 'u6', name: 'Alex Rivera' }, createdAt: '2026-03-10T09:15:00Z', status: 'pending' },
+  { _id: 'd5', name: 'Q1_Cloud_Migration_Report.pdf', originalName: 'Q1_Cloud_Migration_Report.pdf', size: '5.2 MB', category: 'Report', user: { _id: 'u1', name: 'John Doe' }, uploadedBy: { _id: 'u1', name: 'John Doe' }, createdAt: '2026-04-01T11:20:00Z', status: 'approved' },
+  { _id: 'd6', name: 'Emily_Davis_Medical_Leave.pdf', originalName: 'Medical_Certificate.pdf', size: '800 KB', category: 'Other', user: { _id: 'u8', name: 'Emily Davis' }, uploadedBy: { _id: 'u8', name: 'Emily Davis' }, createdAt: '2026-05-01T08:00:00Z', status: 'pending' }
+];

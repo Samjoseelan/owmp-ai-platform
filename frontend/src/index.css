@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Preserve source HTML design ---- */
+
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+    linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Nav links */
+.nav-link {
+  @apply flex items-center gap-3 px-4 py-3 rounded-2xl text-bright-sky-700 font-medium transition-all duration-200 hover:bg-bright-sky-50 hover:text-bright-sky-900;
+}
+.nav-link.active {
+  @apply bg-primary/10 text-primary;
+}
+
+/* Bento cards (login page role cards) */
+.bento-card {
+  @apply bg-white rounded-3xl p-8 border border-bright-sky-100 shadow-sm hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 cursor-pointer;
+}
+.bento-card.selected {
+  @apply border-primary ring-2 ring-primary/20 shadow-lg shadow-primary/10;
+}
+
+/* Buttons */
+.btn-primary {
+  @apply bg-primary text-white rounded-2xl font-bold shadow-lg shadow-primary/30 hover:bg-primary/90 hover:scale-[1.02] transition-all duration-200 active:scale-100;
+}
+.btn-secondary {
+  @apply bg-bright-sky-100 text-bright-sky-700 rounded-2xl font-semibold hover:bg-bright-sky-200 transition-all duration-200;
+}
+.btn-danger {
+  @apply bg-red-500 text-white rounded-2xl font-bold hover:bg-red-600 transition-all duration-200;
+}
+
+/* Profile popup */
+.profile-trigger {
+  @apply cursor-pointer;
+}
+.profile-popup {
+  @apply absolute top-14 right-0 bg-white rounded-3xl shadow-2xl shadow-bright-sky-100/60 border border-bright-sky-50 p-6 w-72 z-50 hidden;
+}
+.profile-popup.active {
+  @apply block;
+}
+
+/* NDA Badges */
+.nda-badge.nda-signed {
+  @apply bg-emerald-100 text-emerald-700;
+}
+.nda-badge.nda-pending {
+  @apply bg-amber-100 text-amber-700;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-bright-sky-200 rounded-full;
+}
+
+/* Status badges */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide;
+}
+.badge-pending    { @apply bg-slate-100 text-slate-600; }
+.badge-in_progress { @apply bg-blue-100 text-blue-700; }
+.badge-review     { @apply bg-orange-100 text-orange-700; }
+.badge-done       { @apply bg-emerald-100 text-emerald-700; }
+.badge-overdue    { @apply bg-rose-100 text-rose-700; }
+.badge-active     { @apply bg-blue-100 text-blue-700; }
+.badge-admin      { @apply bg-purple-100 text-purple-700; }
+.badge-intern     { @apply bg-indigo-100 text-indigo-700; }
+.badge-hr         { @apply bg-pink-100 text-pink-700; }
+.badge-pmo        { @apply bg-teal-100 text-teal-700; }
+.badge-stable     { @apply bg-emerald-100 text-emerald-700; }
+.badge-at_risk    { @apply bg-amber-100 text-amber-700; }
+.badge-critical   { @apply bg-rose-100 text-rose-700; }
+
+/* Material Symbols default */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  @apply w-5 h-5 border-2 border-white/30 border-t-white rounded-full;
+  animation: spin 0.6s linear infinite;
+}
+
+/* Sidebar nav text (visible only when hovered/expanded) */
+aside:not(:hover) .nav-text {
+  @apply lg:opacity-100;
+}
+
+/* Operational Density Extensions */
+.workspace-card {
+  @apply bg-white rounded-2xl border border-bright-sky-100 shadow-sm p-4 transition-all duration-200 hover:shadow-md;
+}
+
+.context-panel-card {
+  @apply bg-white rounded-3xl border border-bright-sky-100 shadow-sm p-5 hover:shadow-md transition-all duration-200;
+}
+
+.text-micro {
+  @apply text-[10px] leading-tight font-bold uppercase tracking-wider;
+}
+
+.table-dense th {
+  @apply px-4 py-3 text-[10px] font-black text-bright-sky-700 uppercase tracking-widest text-left;
+}
+
+.table-dense td {
+  @apply px-4 py-3.5 text-sm;
+}
+
+
+/* Animation Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.rotate-y-0 {
+  transform: rotateY(0deg);
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Custom Lavender Scrollbar for Communication Hub */
+.custom-scrollbar-lavender::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar-lavender::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 10px;
+}
+.custom-scrollbar-lavender::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+  border: 1px solid #f8fafc;
+}
+.custom-scrollbar-lavender::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}

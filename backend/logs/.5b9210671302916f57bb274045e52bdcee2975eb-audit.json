@@ -1,0 +1,30 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 7
+    },
+    "auditLog": "D:\\internship\\owmp-ai-platform-main\\backend\\logs\\.5b9210671302916f57bb274045e52bdcee2975eb-audit.json",
+    "files": [
+        {
+            "date": 1777647411046,
+            "name": "D:\\internship\\owmp-ai-platform-main\\backend\\logs\\combined-2026-05-01.log",
+            "hash": "1011060e75d0eec5e12c488507c1bc95133a7a38b99540f07daf97c5ebbaba6d"
+        },
+        {
+            "date": 1777693435581,
+            "name": "D:\\internship\\owmp-ai-platform-main\\backend\\logs\\combined-2026-05-02.log",
+            "hash": "7a85ea0ecc39f2e8fb4184e6a563e03d2579b6797e95b596b5a0bcc169a51e95"
+        },
+        {
+            "date": 1777903497877,
+            "name": "D:\\internship\\owmp-ai-platform-main\\backend\\logs\\combined-2026-05-04.log",
+            "hash": "490aee36e83dd50738af32598f43bd5b601f442da9521499335006c847cf280d"
+        },
+        {
+            "date": 1777954032643,
+            "name": "D:\\internship\\owmp-ai-platform-main\\backend\\logs\\combined-2026-05-05.log",
+            "hash": "d5acdc3f8889e5fc7c6ffa949ad07c8187f253b7121b773de3131d673d711c2e"
+        }
+    ],
+    "hashType": "sha256"
+}
