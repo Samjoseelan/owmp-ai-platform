@@ -56,8 +56,8 @@ export default function PMOApprovals() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center shrink-0">
           <div>
-            <h1 className="font-headline font-bold text-2xl text-slate-900 tracking-tight">Approvals Pipeline</h1>
-            <p className="text-slate-500 text-sm mt-0.5">Live decision queue, task submissions, and escalations</p>
+            <h1 className="font-headline font-bold text-2xl text-[#08133c] tracking-tight">Approvals Pipeline</h1>
+            <p className="text-[#536389] text-sm mt-0.5">Live decision queue, task submissions, and escalations</p>
           </div>
         </div>
 
@@ -67,29 +67,29 @@ export default function PMOApprovals() {
           <div className="flex-1 flex flex-col gap-6 overflow-y-auto custom-scrollbar pr-2 pb-4 min-w-0">
             
             {/* Pending Approvals */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm">
-                <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                    <h3 className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-indigo-500 text-[16px]">
+            <div className="rounded-3xl border border-[#eef3ff] shadow-[0_18px_45px_rgba(66,82,165,0.08)] theme-blue">
+                <div className="px-6 py-4 border-b border-[#eef3ff] flex items-center justify-between">
+                    <h3 className="text-[11px] font-bold text-[#08133c] uppercase tracking-wider flex items-center gap-1.5">
+                        <span className="material-symbols-outlined text-[#655cff] text-[16px]">
                             {activeFilter === 'approved' ? 'task_alt' : 'pending_actions'}
                         </span> 
                         {activeFilter === 'approved' ? 'Approved Today' : 'Pending Review'} ({stats.pending.length})
                     </h3>
                 </div>
-                <div className="p-6 space-y-4 bg-slate-50/50">
+                <div className="p-6 space-y-4 bg-[#f8fbff]/60">
                     {stats.pending.map(t => (
-                        <div key={t._id} className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-5 relative overflow-hidden">
-                            {t.priority === 'High' && <div className="absolute top-0 left-0 w-1 h-full bg-rose-500"></div>}
+                        <div key={t._id} className="rounded-2xl border border-[#e5ecff] shadow-sm hover:shadow-md transition-shadow p-5 relative overflow-hidden theme-orange">
+                            {t.priority === 'High' && <div className="absolute top-0 left-0 w-1 h-full bg-[#ef3f67]"></div>}
                             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                                 <div className="flex-1">
                                     <div className="flex items-center gap-2 mb-1">
-                                        <h3 className="text-sm font-bold text-slate-900">{t.title}</h3>
+                                        <h3 className="text-sm font-bold text-[#08133c]">{t.title}</h3>
                                         <StatusBadge status={t.status} />
                                     </div>
-                                    <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider mb-2">Project: {t.project?.name || 'Unassigned'}</p>
-                                    <p className="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-2">{t.description}</p>
+                                    <p className="text-[10px] font-bold text-[#4b35ff] uppercase tracking-wider mb-2">Project: {t.project?.name || 'Unassigned'}</p>
+                                    <p className="text-xs text-[#42527d] leading-relaxed mb-4 line-clamp-2">{t.description}</p>
                                     
-                                    <div className="flex items-center gap-4 text-[10px] font-medium text-slate-500">
+                                    <div className="flex items-center gap-4 text-[10px] font-medium text-[#536389]">
                                         <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">person</span> {t.assignedTo?.name || 'Unassigned'}</span>
                                         <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">calendar_today</span> {t.status === 'done' ? 'Completed' : 'Submitted'} {format(new Date(t.updatedAt || t.createdAt), 'MMM d, yyyy')}</span>
                                     </div>
@@ -98,20 +98,20 @@ export default function PMOApprovals() {
                                     <div className="flex gap-2 shrink-0 md:flex-col">
                                         <button
                                             onClick={() => handleAction(t._id, 'approve')}
-                                            className="flex-1 md:flex-none px-4 py-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-500 hover:text-white border border-emerald-100 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5"
+                                            className="flex-1 md:flex-none px-4 py-2 bg-[#e2f8ee] text-[#00875f] hover:bg-[#22c982] hover:text-white border border-[#9ee8c7] rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5"
                                         >
                                             <span className="material-symbols-outlined text-base">check</span> Approve
                                         </button>
                                         <button
                                             onClick={() => handleAction(t._id, 'reject')}
-                                            className="flex-1 md:flex-none px-4 py-2 bg-rose-50 text-rose-700 hover:bg-rose-500 hover:text-white border border-rose-100 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5"
+                                            className="flex-1 md:flex-none px-4 py-2 bg-[#fff0f4] text-[#d9154f] hover:bg-[#ef3f67] hover:text-white border border-[#ffc5d3] rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5"
                                         >
                                             <span className="material-symbols-outlined text-base">close</span> Reject
                                         </button>
                                     </div>
                                 )}
                                 {t.status === 'done' && (
-                                    <div className="shrink-0 flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-100 font-bold text-[10px] uppercase">
+                                    <div className="shrink-0 flex items-center gap-2 px-4 py-2 bg-[#e2f8ee] text-[#00875f] rounded-xl border border-[#9ee8c7] font-bold text-[10px] uppercase">
                                         <span className="material-symbols-outlined text-sm">verified</span> Verified
                                     </div>
                                 )}
@@ -129,22 +129,22 @@ export default function PMOApprovals() {
             </div>
 
             {/* Recently Approved Log */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm">
-                <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                    <h3 className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="rounded-3xl border border-[#eef3ff] shadow-[0_18px_45px_rgba(66,82,165,0.08)] theme-purple">
+                <div className="px-6 py-4 border-b border-[#eef3ff] flex items-center justify-between">
+                    <h3 className="text-[11px] font-bold text-[#08133c] uppercase tracking-wider flex items-center gap-1.5">
                         <span className="material-symbols-outlined text-emerald-500 text-[16px]">history</span> Recently Approved
                     </h3>
                 </div>
                 <div className="p-0 overflow-x-auto">
                     <table className="w-full text-left text-xs whitespace-nowrap">
-                        <thead className="bg-slate-50 text-[10px] font-bold text-slate-500 uppercase tracking-wider sticky top-0 shadow-sm z-10">
+                        <thead className="bg-[#f8fbff] text-[10px] font-bold text-[#6b78a8] uppercase tracking-wider sticky top-0 shadow-sm z-10">
                             <tr>
                                 <th className="px-6 py-3">Task Details</th>
                                 <th className="px-6 py-3">Assignee</th>
                                 <th className="px-6 py-3">Status</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-[#eef3ff]">
                             {stats.recentlyApproved.map(t => (
                                 <tr key={t._id} className="hover:bg-slate-50 transition-colors">
                                     <td className="px-6 py-3">
@@ -175,31 +175,31 @@ export default function PMOApprovals() {
             <div className="grid grid-cols-2 gap-4">
                 <button 
                     onClick={() => setActiveFilter('all')}
-                    className={`rounded-3xl border transition-all p-4 text-center ${activeFilter !== 'approved' ? 'bg-indigo-50 border-indigo-100 shadow-inner scale-95' : 'bg-white border-slate-100 shadow-sm hover:border-indigo-100'}`}
+                    className={`rounded-3xl border transition-all p-4 text-center ${activeFilter !== 'approved' ? 'bg-[#eef1ff] border-[#d8c9ff] shadow-inner scale-95' : 'bg-white border-[#eef3ff] shadow-sm hover:border-[#d8c9ff]'}`}
                 >
-                    <p className="text-2xl font-black text-indigo-700">{stats.totalPendingCount}</p>
-                    <p className="text-[9px] font-bold text-indigo-600 uppercase tracking-wider mt-1">Pending Review</p>
+                    <p className="text-2xl font-black text-[#655cff]">{stats.totalPendingCount}</p>
+                    <p className="text-[9px] font-bold text-[#4b35ff] uppercase tracking-wider mt-1">Pending Review</p>
                 </button>
                 <button 
                     onClick={() => setActiveFilter(activeFilter === 'approved' ? 'all' : 'approved')}
-                    className={`rounded-3xl border transition-all p-4 text-center ${activeFilter === 'approved' ? 'bg-emerald-50 border-emerald-100 shadow-inner scale-95' : 'bg-white border-slate-100 shadow-sm hover:border-emerald-100'}`}
+                    className={`rounded-3xl border transition-all p-4 text-center ${activeFilter === 'approved' ? 'bg-[#e2f8ee] border-[#9ee8c7] shadow-inner scale-95' : 'bg-white border-[#eef3ff] shadow-sm hover:border-[#9ee8c7]'}`}
                 >
-                    <p className="text-2xl font-black text-emerald-700">{stats.approvedTodayCount}</p>
-                    <p className="text-[9px] font-bold text-emerald-600 uppercase tracking-wider mt-1">Approved Today</p>
+                    <p className="text-2xl font-black text-[#00875f]">{stats.approvedTodayCount}</p>
+                    <p className="text-[9px] font-bold text-[#00875f] uppercase tracking-wider mt-1">Approved Today</p>
                 </button>
             </div>
 
             {/* Urgent Reviews */}
             {(stats.urgent.length > 0) && (
-              <div className="bg-rose-50 rounded-3xl border border-rose-100 shadow-sm p-5">
-                <h3 className="text-[10px] font-bold text-rose-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
+              <div className="bg-[#fff0f4] rounded-3xl border border-[#ffc5d3] shadow-sm p-5">
+                <h3 className="text-[10px] font-bold text-[#d9154f] uppercase tracking-wider mb-4 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-rose-500 text-[16px]">notifications_active</span> Urgent Reviews
                 </h3>
                 <div className="space-y-3">
                     {stats.urgent.map(t => (
-                        <div key={t._id} className="bg-white p-3 rounded-xl border border-rose-200/50">
-                            <p className="text-xs font-bold text-slate-800 mb-0.5 truncate">{t.title}</p>
-                            <p className="text-[10px] text-rose-600 font-medium">{t.priority === 'High' ? 'High Priority' : 'Overdue'}</p>
+                        <div key={t._id} className="bg-white p-3 rounded-xl border border-[#ffc5d3]/60">
+                            <p className="text-xs font-bold text-[#08133c] mb-0.5 truncate">{t.title}</p>
+                            <p className="text-[10px] text-[#d9154f] font-medium">{t.priority === 'High' ? 'High Priority' : 'Overdue'}</p>
                         </div>
                     ))}
                 </div>
@@ -207,24 +207,24 @@ export default function PMOApprovals() {
             )}
 
             {/* Quick Filters */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5">
-              <h3 className="text-[10px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-slate-500 text-[16px]">filter_alt</span> Quick Filters
+            <div className="rounded-3xl border border-[#eef3ff] shadow-[0_18px_45px_rgba(66,82,165,0.08)] p-5 theme-mint">
+              <h3 className="text-[10px] font-bold text-[#08133c] uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[#6b78a8] text-[16px]">filter_alt</span> Quick Filters
               </h3>
               <div className="space-y-2">
                   <button 
                       onClick={() => setActiveFilter(activeFilter === 'high' ? 'all' : 'high')}
-                      className={`w-full text-left px-3 py-2 text-xs font-bold rounded-lg transition-colors ${activeFilter === 'high' ? 'bg-primary text-white shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-700'}`}>
+                      className={`w-full text-left px-3 py-2 text-xs font-bold rounded-lg transition-colors ${activeFilter === 'high' ? 'bg-gradient-to-r from-[#6a45f2] to-[#2daee8] text-white shadow-sm' : 'bg-[#f8fbff] hover:bg-[#eef7ff] text-[#42527d]'}`}>
                       High Priority Only
                   </button>
                   <button 
                       onClick={() => setActiveFilter(activeFilter === 'overdue' ? 'all' : 'overdue')}
-                      className={`w-full text-left px-3 py-2 text-xs font-bold rounded-lg transition-colors ${activeFilter === 'overdue' ? 'bg-primary text-white shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-700'}`}>
+                      className={`w-full text-left px-3 py-2 text-xs font-bold rounded-lg transition-colors ${activeFilter === 'overdue' ? 'bg-gradient-to-r from-[#6a45f2] to-[#2daee8] text-white shadow-sm' : 'bg-[#f8fbff] hover:bg-[#eef7ff] text-[#42527d]'}`}>
                       Overdue Submissions
                   </button>
                   <button 
                       onClick={() => setActiveFilter(activeFilter === 'mine' ? 'all' : 'mine')}
-                      className={`w-full text-left px-3 py-2 text-xs font-bold rounded-lg transition-colors ${activeFilter === 'mine' ? 'bg-primary text-white shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-700'}`}>
+                      className={`w-full text-left px-3 py-2 text-xs font-bold rounded-lg transition-colors ${activeFilter === 'mine' ? 'bg-gradient-to-r from-[#6a45f2] to-[#2daee8] text-white shadow-sm' : 'bg-[#f8fbff] hover:bg-[#eef7ff] text-[#42527d]'}`}>
                       My Projects Only
                   </button>
               </div>

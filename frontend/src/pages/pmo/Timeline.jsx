@@ -79,13 +79,13 @@ export default function PMOTimeline() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center shrink-0">
           <div>
-            <h1 className="font-headline font-bold text-2xl text-slate-900 tracking-tight">Timeline & Milestones</h1>
-            <p className="text-slate-500 text-sm mt-0.5">Track sprint progression, delivery deadlines, and project phases</p>
+            <h1 className="font-headline font-bold text-2xl text-[#08133c] tracking-tight">Timeline & Milestones</h1>
+            <p className="text-[#536389] text-sm mt-0.5">Track sprint progression, delivery deadlines, and project phases</p>
           </div>
           <div className="flex gap-3 mt-3 sm:mt-0">
               <button 
                 onClick={() => setShowModal(true)}
-                className="btn-primary px-4 py-2 text-xs flex items-center gap-2 font-bold uppercase tracking-wider"
+                className="bg-gradient-to-r from-[#6a45f2] to-[#2daee8] text-white px-4 py-2 rounded-xl text-xs flex items-center gap-2 font-bold uppercase tracking-wider shadow-[0_14px_28px_rgba(74,90,230,0.24)] hover:scale-[1.01] transition-all"
               >
                   <span className="material-symbols-outlined text-base">add_task</span> Add Milestone
               </button>
@@ -98,7 +98,7 @@ export default function PMOTimeline() {
           <div className="flex-1 flex flex-col gap-6 overflow-y-auto custom-scrollbar pr-2 pb-4 min-w-0">
             
             {/* Visual Timeline Tracking */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm flex-1 p-6 relative">
+            <div className="rounded-3xl border border-[#eef3ff] shadow-[0_18px_45px_rgba(66,82,165,0.08)] flex-1 p-6 relative theme-mint">
                 {timeline.length === 0 ? (
                     <div className="text-center py-20 text-slate-400">
                         <span className="material-symbols-outlined text-5xl mb-3 block">linear_scale</span>
@@ -106,12 +106,12 @@ export default function PMOTimeline() {
                         <p className="text-sm">Create milestones to establish a project timeline.</p>
                     </div>
                 ) : (
-                    <div className="relative border-l-2 border-slate-100 ml-3 md:ml-6 pb-6">
+                    <div className="relative border-l-2 border-[#e3eaff] ml-3 md:ml-6 pb-6">
                         {timeline.map((m, index) => {
                             const isOverdue = isBefore(new Date(m.dueDate), startOfToday()) && m.status !== 'completed';
                             const isCompleted = m.status === 'completed';
                             
-                            let colorClass = 'bg-primary ring-primary/20';
+                            let colorClass = 'bg-[#28a8df] ring-[#28a8df]/20';
                             let icon = 'schedule';
                             if (isCompleted) { colorClass = 'bg-emerald-500 ring-emerald-500/20'; icon = 'check'; }
                             else if (isOverdue) { colorClass = 'bg-rose-500 ring-rose-500/20'; icon = 'warning'; }
@@ -124,29 +124,29 @@ export default function PMOTimeline() {
                                         <span className="material-symbols-outlined text-[14px]">{icon}</span>
                                     </div>
                                     
-                                    <div className={`bg-white rounded-2xl border ${isOverdue ? 'border-rose-200 shadow-rose-50' : 'border-slate-100'} shadow-sm p-5 hover:shadow-md transition-shadow`}>
+                                    <div className={`bg-white rounded-2xl border ${isOverdue ? 'border-[#ffb8c8] shadow-rose-50' : 'border-[#e5ecff]'} shadow-sm p-5 hover:shadow-md transition-shadow`}>
                                         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                                             <div>
                                                 <div className="flex items-center gap-2 mb-1">
-                                                    <h3 className="text-sm font-bold text-slate-900">{m.title}</h3>
-                                                    {m.critical && !isCompleted && <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 text-[8px] font-bold uppercase tracking-wider">Critical</span>}
-                                                    {isOverdue && <span className="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[8px] font-bold uppercase tracking-wider">Overdue</span>}
+                                                    <h3 className="text-sm font-bold text-[#08133c]">{m.title}</h3>
+                                                    {m.critical && !isCompleted && <span className="px-1.5 py-0.5 rounded bg-[#fff0c7] text-[#b66a00] text-[8px] font-bold uppercase tracking-wider">Critical</span>}
+                                                    {isOverdue && <span className="px-1.5 py-0.5 rounded bg-[#ffdce8] text-[#d9154f] text-[8px] font-bold uppercase tracking-wider">Overdue</span>}
                                                 </div>
-                                                <p className="text-[10px] font-bold text-primary uppercase tracking-wider mb-2">{m.project?.name || 'Unassigned Project'}</p>
-                                                <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">{m.description}</p>
+                                                <p className="text-[10px] font-bold text-[#229fdd] uppercase tracking-wider mb-2">{m.project?.name || 'Unassigned Project'}</p>
+                                                <p className="text-xs text-[#42527d] leading-relaxed max-w-2xl">{m.description}</p>
                                             </div>
-                                            <div className="text-left md:text-right shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                                                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Deadline</p>
-                                                <p className={`text-sm font-bold ${isOverdue ? 'text-rose-600' : 'text-slate-800'}`}>
+                                            <div className="text-left md:text-right shrink-0 bg-[#f8fbff] p-3 rounded-xl border border-[#eef3ff]">
+                                                <p className="text-[10px] font-bold text-[#9aa6c4] uppercase tracking-wider mb-0.5">Deadline</p>
+                                                <p className={`text-sm font-bold ${isOverdue ? 'text-[#ef3f67]' : 'text-[#08133c]'}`}>
                                                     {format(new Date(m.dueDate), 'MMMM d, yyyy')}
                                                 </p>
                                                 <div className="mt-3">
-                                                    <div className="flex justify-between text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1">
+                                                    <div className="flex justify-between text-[9px] font-bold text-[#536389] uppercase tracking-wider mb-1">
                                                         <span>Progress</span>
                                                         <span>{m.progress}%</span>
                                                     </div>
-                                                    <div className="w-full md:w-32 bg-slate-200 rounded-full h-1.5">
-                                                        <div className={`h-1.5 rounded-full ${isCompleted ? 'bg-emerald-500' : 'bg-primary'}`} style={{ width: `${m.progress}%` }}></div>
+                                                    <div className="w-full md:w-32 bg-[#e5ecff] rounded-full h-1.5">
+                                                        <div className={`h-1.5 rounded-full ${isCompleted ? 'bg-[#22c982]' : 'bg-[#28a8df]'}`} style={{ width: `${m.progress}%` }}></div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -167,33 +167,33 @@ export default function PMOTimeline() {
             <div className="grid grid-cols-2 gap-4">
                 <button 
                     onClick={() => setActiveFilter(activeFilter === 'upcoming' ? 'all' : 'upcoming')}
-                    className={`rounded-3xl border transition-all p-4 text-center ${activeFilter === 'upcoming' ? 'bg-amber-50 border-amber-200 shadow-inner scale-95' : 'bg-white border-slate-100 shadow-sm hover:border-amber-200'}`}
+                    className={`rounded-3xl border transition-all p-4 text-center ${activeFilter === 'upcoming' ? 'bg-[#fff0dc] border-[#ffd59d] shadow-inner scale-95' : 'bg-white border-[#eef3ff] shadow-sm hover:border-[#ffd59d]'}`}
                 >
                     <span className="material-symbols-outlined text-3xl text-amber-500 mb-2">flag</span>
-                    <p className="text-2xl font-black text-slate-900">{stats.upcoming.length}</p>
-                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Upcoming</p>
+                    <p className="text-2xl font-black text-[#08133c]">{stats.upcoming.length}</p>
+                    <p className="text-[9px] font-bold text-[#8a96b8] uppercase tracking-wider">Upcoming</p>
                 </button>
                 <button 
                     onClick={() => setActiveFilter(activeFilter === 'completed' ? 'all' : 'completed')}
-                    className={`rounded-3xl border transition-all p-4 text-center ${activeFilter === 'completed' ? 'bg-emerald-50 border-emerald-200 shadow-inner scale-95' : 'bg-white border-slate-100 shadow-sm hover:border-emerald-200'}`}
+                    className={`rounded-3xl border transition-all p-4 text-center ${activeFilter === 'completed' ? 'bg-[#e2f8ee] border-[#9ee8c7] shadow-inner scale-95' : 'bg-white border-[#eef3ff] shadow-sm hover:border-[#9ee8c7]'}`}
                 >
                     <span className="material-symbols-outlined text-3xl text-emerald-500 mb-2">check_circle</span>
-                    <p className="text-2xl font-black text-slate-900">{stats.completed.length}</p>
-                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Completed</p>
+                    <p className="text-2xl font-black text-[#08133c]">{stats.completed.length}</p>
+                    <p className="text-[9px] font-bold text-[#8a96b8] uppercase tracking-wider">Completed</p>
                 </button>
             </div>
 
             {/* Critical Milestones */}
             {(stats.critical.length > 0) && (
-              <div className="bg-amber-50 rounded-3xl border border-amber-100 shadow-sm p-5">
-                <h3 className="text-[10px] font-bold text-amber-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
+              <div className="bg-[#fff6dc] rounded-3xl border border-[#ffd59d] shadow-sm p-5">
+                <h3 className="text-[10px] font-bold text-[#a96300] uppercase tracking-wider mb-4 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-amber-500 text-[16px]">priority_high</span> Critical Path
                 </h3>
                 <div className="space-y-3">
                     {stats.critical.map(m => (
-                        <div key={m._id} className="bg-white p-3 rounded-xl border border-amber-200/50">
-                            <p className="text-xs font-bold text-slate-800 mb-0.5">{m.title}</p>
-                            <p className="text-[10px] text-slate-500 font-medium">Due: {format(new Date(m.dueDate), 'MMM d, yyyy')}</p>
+                        <div key={m._id} className="bg-white p-3 rounded-xl border border-[#ffd59d]/60">
+                            <p className="text-xs font-bold text-[#08133c] mb-0.5">{m.title}</p>
+                            <p className="text-[10px] text-[#536389] font-medium">Due: {format(new Date(m.dueDate), 'MMM d, yyyy')}</p>
                         </div>
                     ))}
                 </div>
@@ -202,18 +202,18 @@ export default function PMOTimeline() {
 
             {/* Dependency Alerts */}
             {(stats.overdue.length > 0) && (
-              <div className="bg-rose-50 rounded-3xl border border-rose-100 shadow-sm p-5">
-                <h3 className="text-[10px] font-bold text-rose-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
+              <div className="bg-[#fff0f4] rounded-3xl border border-[#ffc5d3] shadow-sm p-5">
+                <h3 className="text-[10px] font-bold text-[#d9154f] uppercase tracking-wider mb-4 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-rose-500 text-[16px]">schema</span> Dependency Alerts
                 </h3>
-                <p className="text-xs text-rose-700 leading-relaxed mb-4">
+                <p className="text-xs text-[#b12d4b] leading-relaxed mb-4">
                     The following overdue milestones are delaying subsequent project phases:
                 </p>
                 <div className="space-y-3">
                     {stats.overdue.slice(0, 3).map(m => (
-                        <div key={m._id} className="bg-white p-3 rounded-xl border border-rose-200/50">
-                            <p className="text-xs font-bold text-rose-900 mb-0.5 truncate">{m.title}</p>
-                            <p className="text-[10px] text-rose-700 font-medium">{m.project?.name}</p>
+                        <div key={m._id} className="bg-white p-3 rounded-xl border border-[#ffc5d3]/60">
+                            <p className="text-xs font-bold text-[#08133c] mb-0.5 truncate">{m.title}</p>
+                            <p className="text-[10px] text-[#d9154f] font-medium">{m.project?.name}</p>
                         </div>
                     ))}
                 </div>
@@ -221,15 +221,15 @@ export default function PMOTimeline() {
             )}
 
             {/* Project Deadlines Map */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5">
-              <h3 className="text-[10px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-indigo-500 text-[16px]">calendar_month</span> Project Deadlines
+            <div className="rounded-3xl border border-[#eef3ff] shadow-[0_18px_45px_rgba(66,82,165,0.08)] p-5 theme-blue">
+              <h3 className="text-[10px] font-bold text-[#08133c] uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[#655cff] text-[16px]">calendar_month</span> Project Deadlines
               </h3>
               <div className="space-y-3">
                   {projects.filter(p => p.status !== 'completed').sort((a,b) => new Date(a.endDate) - new Date(b.endDate)).map(p => (
-                      <div key={p._id} className="flex justify-between items-center py-2 border-b border-slate-50 last:border-0">
-                          <span className="text-xs font-bold text-slate-700 truncate pr-2 max-w-[150px]">{p.name}</span>
-                          <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded uppercase tracking-wider whitespace-nowrap">
+                      <div key={p._id} className="flex justify-between items-center py-2 border-b border-[#eef3ff] last:border-0">
+                          <span className="text-xs font-bold text-[#08133c] truncate pr-2 max-w-[150px]">{p.name}</span>
+                          <span className="text-[10px] font-bold text-[#235cff] bg-[#e8f1ff] px-2 py-0.5 rounded uppercase tracking-wider whitespace-nowrap">
                               {format(new Date(p.endDate), 'MMM d')}
                           </span>
                       </div>
@@ -316,4 +316,3 @@ export default function PMOTimeline() {
     </PageWrapper>
   );
 }
-

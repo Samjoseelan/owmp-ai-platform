@@ -91,7 +91,7 @@ export default function PMOMonitoring() {
             </h1>
             <p className="text-slate-500 text-sm mt-0.5">Real-time execution oversight and delivery health</p>
           </div>
-          <div className="flex items-center gap-4 mt-3 sm:mt-0 bg-white px-5 py-2 rounded-2xl border border-slate-100 shadow-sm">
+          <div className="flex items-center gap-4 mt-3 sm:mt-0  px-5 py-2 rounded-2xl border border-transparent shadow-sm theme-blue">
               <div className="text-right">
                   <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">System Health</p>
                   <p className={`text-xl font-black ${stats.healthScore > 80 ? 'text-emerald-600' : stats.healthScore > 50 ? 'text-amber-600' : 'text-rose-600'}`}>
@@ -128,7 +128,7 @@ export default function PMOMonitoring() {
                     </div>
                 </div>
 
-                <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6">
+                <div className="rounded-3xl border border-transparent shadow-sm p-6 theme-orange">
                     <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Sprint Status</h3>
                     <div className="space-y-4">
                         <div className="flex items-center gap-4">
@@ -178,7 +178,7 @@ export default function PMOMonitoring() {
             </div>
 
             {/* Detailed Project Progress Tracking */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm flex-1 flex flex-col min-h-0">
+            <div className="rounded-3xl border border-transparent shadow-sm flex-1 flex flex-col min-h-0 theme-purple">
                 <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
                     <h3 className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                         <span className="material-symbols-outlined text-primary text-[16px]">monitoring</span> Project Progress Tracking
@@ -229,7 +229,7 @@ export default function PMOMonitoring() {
           <div className="w-full xl:w-80 flex flex-col gap-6 shrink-0 overflow-y-auto custom-scrollbar pr-1">
             
             {/* Live Alerts */}
-            <div className="bg-white rounded-3xl border border-rose-100 shadow-sm shadow-rose-50 p-5">
+            <div className="rounded-3xl border border-rose-100 shadow-sm shadow-rose-50 p-5 theme-mint">
               <h3 className="text-[10px] font-bold text-rose-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-rose-500 text-[16px]">notifications_active</span> Live Alerts
               </h3>
@@ -262,7 +262,7 @@ export default function PMOMonitoring() {
             </div>
 
             {/* Weekly Summary */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5">
+            <div className="rounded-3xl border border-transparent shadow-sm p-5 theme-blue">
               <h3 className="text-[10px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-indigo-500 text-[16px]">calendar_view_week</span> Weekly Summary
               </h3>
@@ -316,7 +316,7 @@ export default function PMOMonitoring() {
       {/* Escalation Review Modal */}
       {showEscalationModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-              <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+              <div className="rounded-3xl w-full max-w-2xl max-h-[80vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 theme-orange">
                   <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-amber-50 shrink-0">
                       <h2 className="text-xl font-bold text-amber-900 tracking-tight flex items-center gap-2">
                           <span className="material-symbols-outlined text-amber-600">report_problem</span> Escalation Queue
@@ -404,7 +404,7 @@ export default function PMOMonitoring() {
       {/* Detailed Report Modal */}
       {showReportModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-              <div className="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+              <div className="rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 theme-purple">
                   <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-indigo-50 shrink-0">
                       <h2 className="text-xl font-bold text-indigo-900 tracking-tight flex items-center gap-2">
                           <span className="material-symbols-outlined text-indigo-600">analytics</span> Operational Intelligence Report

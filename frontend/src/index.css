@@ -159,3 +159,56 @@ aside:not(:hover) .nav-text {
 .custom-scrollbar-lavender::-webkit-scrollbar-thumb:hover {
   background: #cbd5e1;
 }
+
+/* SaaS Pastel Gradient Themes */
+.theme-mint {
+  @apply bg-gradient-to-br from-[#c6f8e5] to-[#88e8c6] border-white/50 text-[#065f46] shadow-lg shadow-emerald-500/20 relative transition-all duration-300;
+}
+.theme-mint::after {
+  content: ''; @apply absolute inset-0 bg-white/20 opacity-0 transition-opacity duration-300 pointer-events-none z-0;
+}
+.theme-mint:hover::after {
+  @apply opacity-100;
+}
+.theme-mint .text-bright-sky-700, .theme-mint .text-bright-sky-900, .theme-mint .text-primary, .theme-mint .text-rose-500, .theme-mint .text-amber-600, .theme-mint .text-emerald-600 {
+  color: inherit;
+}
+
+.theme-blue {
+  @apply bg-gradient-to-br from-[#d4e1fa] to-[#a2bef8] border-white/50 text-[#1e3a8a] shadow-lg shadow-blue-500/20 relative transition-all duration-300;
+}
+.theme-blue::after {
+  content: ''; @apply absolute inset-0 bg-white/20 opacity-0 transition-opacity duration-300 pointer-events-none z-0;
+}
+.theme-blue:hover::after {
+  @apply opacity-100;
+}
+.theme-blue .text-bright-sky-700, .theme-blue .text-bright-sky-900, .theme-blue .text-primary, .theme-blue .text-rose-500, .theme-blue .text-amber-600, .theme-blue .text-emerald-600 {
+  color: inherit;
+}
+
+.theme-orange {
+  @apply bg-gradient-to-br from-[#ffe8cc] to-[#ffc885] border-white/50 text-[#9a3412] shadow-lg shadow-orange-500/20 relative transition-all duration-300;
+}
+.theme-orange::after {
+  content: ''; @apply absolute inset-0 bg-white/20 opacity-0 transition-opacity duration-300 pointer-events-none z-0;
+}
+.theme-orange:hover::after {
+  @apply opacity-100;
+}
+.theme-orange .text-bright-sky-700, .theme-orange .text-bright-sky-900, .theme-orange .text-primary, .theme-orange .text-rose-500, .theme-orange .text-amber-600, .theme-orange .text-emerald-600 {
+  color: inherit;
+}
+
+.theme-purple {
+  @apply bg-gradient-to-br from-[#e9d5ff] to-[#d8b4fe] border-white/50 text-[#4c1d95] shadow-lg shadow-purple-500/20 relative transition-all duration-300;
+}
+.theme-purple::after {
+  content: ''; @apply absolute inset-0 bg-white/20 opacity-0 transition-opacity duration-300 pointer-events-none z-0;
+}
+.theme-purple:hover::after {
+  @apply opacity-100;
+}
+.theme-purple .text-bright-sky-700, .theme-purple .text-bright-sky-900, .theme-purple .text-primary, .theme-purple .text-rose-500, .theme-purple .text-amber-600, .theme-purple .text-emerald-600 {
+  color: inherit;
+}

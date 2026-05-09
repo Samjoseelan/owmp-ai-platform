@@ -7,7 +7,7 @@ import LoginPage from './pages/auth/LoginPage';
 
 // Intern
 import InternDashboard from './pages/intern/Dashboard';
-import InternTasks from './pages/intern/Tasks';
+import InternProjects from './pages/intern/Projects';
 import InternStatus from './pages/intern/Status';
 import InternLearning from './pages/intern/Learning';
 import InternMessages from './pages/intern/Messages';
@@ -77,10 +77,11 @@ export default function App() {
 
       {/* Intern */}
       <Route path="/intern/dashboard" element={<ProtectedRoute allowedRoles={['intern']}><InternDashboard /></ProtectedRoute>} />
-      <Route path="/intern/tasks" element={<ProtectedRoute allowedRoles={['intern']}><InternTasks /></ProtectedRoute>} />
+      <Route path="/intern/projects" element={<ProtectedRoute allowedRoles={['intern']}><InternProjects /></ProtectedRoute>} />
       <Route path="/intern/status" element={<ProtectedRoute allowedRoles={['intern']}><InternStatus /></ProtectedRoute>} />
       <Route path="/intern/learning" element={<ProtectedRoute allowedRoles={['intern']}><InternLearning /></ProtectedRoute>} />
       <Route path="/intern/messages" element={<ProtectedRoute allowedRoles={['intern']}><InternMessages /></ProtectedRoute>} />
+      <Route path="/intern/messages/:userId" element={<ProtectedRoute allowedRoles={['intern']}><InternMessages /></ProtectedRoute>} />
       <Route path="/intern/performance" element={<ProtectedRoute allowedRoles={['intern']}><InternPerformance /></ProtectedRoute>} />
       <Route path="/intern/payments" element={<ProtectedRoute allowedRoles={['intern']}><InternPayments /></ProtectedRoute>} />
       <Route path="/intern/documents" element={<ProtectedRoute allowedRoles={['intern']}><InternDocuments /></ProtectedRoute>} />

@@ -45,12 +45,13 @@ export const authAPI = {
 
         if (role) {
           const mockToken = `mock-jwt-token-${role}-${Date.now()}`;
+          const mockId = role === 'intern' ? 'u1' : role === 'hr' ? 'u2' : role === 'pmo' ? 'u3' : 'u4';
           return {
             data: {
               success: true,
               token: mockToken,
               user: {
-                _id: 'u-mock-' + role,
+                _id: mockId,
                 name, email, role,
                 department: role === 'intern' ? 'Engineering' : 'Management'
               }
@@ -78,11 +79,13 @@ export const authAPI = {
           else if (role === 'pmo') name = 'Michael Chen';
           else if (role === 'intern') name = 'John Doe';
 
+          const mockId = role === 'intern' ? 'u1' : role === 'hr' ? 'u2' : role === 'pmo' ? 'u3' : 'u4';
+
           return {
             data: {
               success: true,
               user: {
-                _id: 'u-mock-' + role,
+                _id: mockId,
                 name,
                 role,
                 email: `${role}@movicloudlabs.com`

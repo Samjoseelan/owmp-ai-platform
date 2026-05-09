@@ -70,7 +70,7 @@ export default function HRAttendance() {
 
         {/* Analytics Row */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 shrink-0">
-          <div className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm flex items-center justify-between">
+          <div className="rounded-2xl border border-transparent p-4 shadow-sm flex items-center justify-between theme-mint">
             <div>
               <p className="text-2xl font-black text-slate-900 leading-none">{stats.present}</p>
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Present Today</p>
@@ -79,7 +79,7 @@ export default function HRAttendance() {
               <span className="material-symbols-outlined">event_available</span>
             </div>
           </div>
-          <div className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm flex items-center justify-between">
+          <div className="rounded-2xl border border-transparent p-4 shadow-sm flex items-center justify-between theme-blue">
             <div>
               <p className="text-2xl font-black text-slate-900 leading-none">{stats.absent}</p>
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Absent</p>
@@ -88,7 +88,7 @@ export default function HRAttendance() {
               <span className="material-symbols-outlined">person_off</span>
             </div>
           </div>
-          <div className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm flex items-center justify-between">
+          <div className="rounded-2xl border border-transparent p-4 shadow-sm flex items-center justify-between theme-orange">
             <div>
               <p className="text-2xl font-black text-slate-900 leading-none">{stats.late}</p>
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">Late Check-ins</p>
@@ -97,7 +97,7 @@ export default function HRAttendance() {
               <span className="material-symbols-outlined">schedule</span>
             </div>
           </div>
-          <div className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm flex items-center justify-between">
+          <div className="rounded-2xl border border-transparent p-4 shadow-sm flex items-center justify-between theme-purple">
             <div>
               <p className="text-2xl font-black text-slate-900 leading-none">{stats.leave}</p>
               <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-1">On Leave</p>
@@ -111,7 +111,7 @@ export default function HRAttendance() {
         <div className="flex-1 flex flex-col xl:flex-row gap-6 min-h-0">
           
           {/* Main Table Area */}
-          <div className="flex-1 bg-white rounded-3xl border border-slate-100 shadow-sm flex flex-col min-h-0 min-w-0">
+          <div className="flex-1  rounded-3xl border border-transparent shadow-sm flex flex-col min-h-0 min-w-0 theme-mint">
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
               <h3 className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-primary text-[16px]">list_alt</span> Attendance Logs
@@ -183,7 +183,7 @@ export default function HRAttendance() {
             )}
 
             {/* Late Check-ins */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5">
+            <div className="rounded-3xl border border-transparent shadow-sm p-5 theme-blue">
               <h3 className="text-[10px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-amber-500 text-[16px]">history</span> Late Check-ins
               </h3>
@@ -205,7 +205,7 @@ export default function HRAttendance() {
             </div>
 
             {/* Upcoming Holidays */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5 flex-1 min-h-0">
+            <div className="rounded-3xl border border-transparent shadow-sm p-5 flex-1 min-h-0 theme-orange">
               <h3 className="text-[10px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-blue-500 text-[16px]">celebration</span> Upcoming Holidays
               </h3>

@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 const NAV_CONFIG = {
   intern: [
     { to: '/intern/dashboard', icon: 'dashboard', label: 'Dashboard' },
-    { to: '/intern/tasks', icon: 'assignment', label: 'My Tasks' },
+    { to: '/intern/projects', icon: 'account_tree', label: 'Projects' },
     { to: '/intern/status', icon: 'update', label: 'Status Updates' },
     { to: '/intern/learning', icon: 'school', label: 'Learning Resources' },
     { to: '/intern/messages', icon: 'forum', label: 'Messages' },
@@ -61,22 +61,28 @@ export default function Sidebar({ collapsed, setCollapsed }) {
   const SidebarContent = ({ isMobile = false }) => (
     <>
       {/* Logo */}
-      <div className={`px-6 pt-8 pb-6 flex items-center gap-3 border-b border-bright-sky-50 transition-all ${collapsed && !isMobile ? 'justify-center' : 'flex-col text-center justify-center'}`}>
-        <img src="/assets/logo.png" alt="Movi Cloud Labs" className={`auto object-contain transition-all ${collapsed && !isMobile ? 'h-8' : 'h-20'}`} />
-        {(!collapsed || isMobile) && <span className="font-headline font-bold text-xl text-bright-sky-900 tracking-tight whitespace-nowrap">Movi Cloud Labs</span>}
+      <div className={`px-6 pt-8 pb-7 flex items-center gap-3 border-b border-white/10 transition-all ${collapsed && !isMobile ? 'justify-center' : 'flex-col text-center justify-center'}`}>
+        <div className={`rounded-full overflow-hidden transition-all ${collapsed && !isMobile ? 'w-16 h-16' : 'w-40 h-40'}`}>
+          <img
+            src="/assets/logo_white_transparent.png"
+            alt="Movi Cloud Labs"
+            className="h-full w-full object-contain"
+          />
+        </div>
+        {(!collapsed || isMobile) && <span className="font-headline font-black text-xl text-white tracking-tight whitespace-nowrap">Movi Cloud Labs</span>}
       </div>
 
       {!isMobile && (
         <button 
           onClick={() => setCollapsed(!collapsed)}
-          className="absolute -right-3.5 top-10 w-7 h-7 bg-white border border-bright-sky-100 rounded-full flex items-center justify-center text-bright-sky-700 hover:text-primary hover:border-primary shadow-sm z-50 transition-colors"
+          className="absolute -right-4 top-10 w-8 h-8 bg-white border border-white/70 rounded-full flex items-center justify-center text-[#5b54b8] hover:text-[#4338ca] shadow-[0_8px_24px_rgba(27,20,100,0.22)] z-50 transition-colors"
         >
           <span className="material-symbols-outlined text-[15px]">{collapsed ? 'chevron_right' : 'chevron_left'}</span>
         </button>
       )}
 
       {/* Nav links */}
-      <nav className={`flex-1 ${collapsed && !isMobile ? 'px-2' : 'px-4'} py-4 space-y-1 overflow-y-auto custom-scrollbar`}>
+      <nav className={`flex-1 ${collapsed && !isMobile ? 'px-2' : 'px-4'} py-5 space-y-2 overflow-y-auto custom-scrollbar`}>
         {links.map(({ to, icon, label }) => (
           <NavLink
             key={to}
@@ -84,7 +90,11 @@ export default function Sidebar({ collapsed, setCollapsed }) {
             title={collapsed && !isMobile ? label : ''}
             onClick={() => isMobile && setMobileOpen(false)}
             className={({ isActive }) =>
-              `nav-link ${isActive ? 'active' : ''} ${collapsed && !isMobile ? 'justify-center px-0' : ''}`
+              `flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all duration-200 ${
+                isActive
+                  ? 'bg-white text-[#4f46b4] shadow-[0_14px_28px_rgba(33,24,105,0.18)]'
+                  : 'text-[#e7e4ff] hover:bg-white/10 hover:text-white'
+              } ${collapsed && !isMobile ? 'justify-center px-0' : ''}`
             }
           >
             <span className="material-symbols-outlined text-xl flex-shrink-0">{icon}</span>
@@ -94,11 +104,11 @@ export default function Sidebar({ collapsed, setCollapsed }) {
       </nav>
 
       {/* Bottom */}
-      <div className={`px-4 py-4 border-t border-bright-sky-50 ${collapsed && !isMobile ? 'px-2' : ''}`}>
+      <div className={`px-4 py-4 border-t border-white/10 ${collapsed && !isMobile ? 'px-2' : ''}`}>
         <button
           onClick={handleLogout}
           title={collapsed && !isMobile ? "Sign Out" : ""}
-          className={`nav-link w-full text-red-500 hover:bg-red-50 hover:text-red-600 ${collapsed && !isMobile ? 'justify-center px-0' : ''}`}
+          className={`flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm w-full text-white hover:bg-white/10 ${collapsed && !isMobile ? 'justify-center px-0' : ''}`}
         >
           <span className="material-symbols-outlined text-xl flex-shrink-0">logout</span>
           {(!collapsed || isMobile) && <span className="font-bold text-sm whitespace-nowrap">Sign Out</span>}
@@ -110,7 +120,7 @@ export default function Sidebar({ collapsed, setCollapsed }) {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className={`fixed inset-y-0 left-0 z-50 bg-white border-r border-bright-sky-50 shadow-[20px_0_40px_rgba(0,0,0,0.02)] transition-all duration-300 flex flex-col ${collapsed ? 'w-20' : 'w-72'} hidden lg:flex`}>
+      <aside className={`fixed inset-y-0 left-0 z-50 bg-gradient-to-r from-[#6a45f2] to-[#2daee8] border-r border-[#6c64c8] shadow-[18px_0_45px_rgba(37,31,120,0.18)] transition-all duration-300 flex flex-col ${collapsed ? 'w-20' : 'w-72'} hidden lg:flex`}>
         <SidebarContent />
       </aside>
 
@@ -118,7 +128,7 @@ export default function Sidebar({ collapsed, setCollapsed }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-[60] lg:hidden">
           <div className="fixed inset-0 bg-bright-sky-900/40 backdrop-blur-sm animate-in fade-in duration-300" onClick={() => setMobileOpen(false)} />
-          <aside className="fixed inset-y-0 left-0 w-72 bg-white flex flex-col animate-in slide-in-from-left duration-300 shadow-2xl">
+          <aside className="fixed inset-y-0 left-0 w-72 bg-gradient-to-r from-[#6a45f2] to-[#2daee8] flex flex-col animate-in slide-in-from-left duration-300 shadow-2xl">
             <SidebarContent isMobile />
           </aside>
         </div>

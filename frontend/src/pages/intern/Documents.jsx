@@ -8,6 +8,9 @@ import toast from 'react-hot-toast';
 
 export default function InternDocuments() {
   const [viewType, setViewType] = useState('board'); // 'board' or 'list'
+  const [docs, setDocs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [downloadingId, setDownloadingId] = useState(null);
 
   useEffect(() => {
     documentsAPI.getAll()

@@ -93,8 +93,15 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_50%_50%,_rgba(245,247,255,1)_0%,_rgba(235,240,255,1)_50%,_rgba(225,245,255,1)_100%)] flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div
+      className="fixed inset-0 overflow-y-auto bg-center bg-no-repeat custom-scrollbar"
+      style={{
+        backgroundImage: "url('/assets/login-background.png')",
+        backgroundSize: 'auto',
+      }}
+    >
+      <div className="flex min-h-full items-center justify-center p-4">
+        <div className="w-full max-w-md">
         {/* Gradient Header */}
         <div className="relative mb-8">
           <div
@@ -348,6 +355,7 @@ export default function LoginPage() {
             </p>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

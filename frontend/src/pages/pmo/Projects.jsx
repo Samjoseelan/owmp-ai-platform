@@ -138,7 +138,7 @@ export default function PMOProjects() {
                     const projectMilestones = milestones.filter(m => m.project?._id === p._id);
                     
                     return (
-                    <div key={p._id} className="bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md hover:border-primary/30 transition-all p-6">
+                    <div key={p._id} className="rounded-3xl border border-transparent shadow-sm hover:shadow-md hover:border-primary/30 transition-all p-6 theme-mint">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
                             <div>
                                 <div className="flex items-center gap-3 mb-1">
@@ -204,7 +204,7 @@ export default function PMOProjects() {
 
 
             {/* Project Insights */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5">
+            <div className="rounded-3xl border border-transparent shadow-sm p-5 theme-blue">
               <h3 className="text-[10px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-primary text-[16px]">pie_chart</span> Portfolio Insights
               </h3>
@@ -231,7 +231,7 @@ export default function PMOProjects() {
             </div>
 
             {/* Resource Allocation */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5 flex-1 min-h-0 flex flex-col">
+            <div className="rounded-3xl border border-transparent shadow-sm p-5 flex-1 min-h-0 flex flex-col theme-orange">
               <h3 className="text-[10px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5 shrink-0">
                 <span className="material-symbols-outlined text-emerald-500 text-[16px]">groups</span> Resource Allocation
               </h3>
@@ -260,7 +260,7 @@ export default function PMOProjects() {
       {/* Project Details Modal */}
       {selectedProject && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-              <div className="bg-white rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+              <div className="rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 theme-purple">
                   <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-start bg-slate-50 shrink-0">
                       <div className="flex-1 mr-4">
                           {isEditing ? (
@@ -402,7 +402,7 @@ export default function PMOProjects() {
       {/* Create Project Modal */}
       {isCreatingProject && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-              <div className="bg-white rounded-3xl w-full max-w-2xl flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+              <div className="rounded-3xl w-full max-w-2xl flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200 theme-mint">
                   <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50 shrink-0">
                       <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
                           <span className="material-symbols-outlined text-primary">rocket_launch</span> Launch New Project

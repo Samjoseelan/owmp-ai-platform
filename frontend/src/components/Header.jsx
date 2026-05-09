@@ -82,7 +82,7 @@ export default function Header({ sidebarCollapsed }) {
           <input 
             type="text" 
             placeholder="Search dashboard..."
-            className="bg-white/80 backdrop-blur-xl border border-slate-200/50 rounded-full pl-11 pr-5 py-2.5 text-[13px] font-medium w-[220px] focus:w-[280px] focus:outline-none focus:ring-4 focus:ring-primary/5 focus:border-primary/30 transition-all shadow-sm"
+            className="bg-white/80 backdrop-blur-xl border border-[#dfe7ff] rounded-2xl pl-11 pr-5 py-3 text-[13px] font-bold text-[#22376e] placeholder:text-[#8492bd] w-[220px] focus:w-[280px] focus:outline-none focus:ring-4 focus:ring-[#6a55f6]/10 focus:border-[#8068ff]/50 transition-all shadow-[0_10px_28px_rgba(58,75,150,0.10)]"
           />
         </div>
 
@@ -90,7 +90,7 @@ export default function Header({ sidebarCollapsed }) {
         <div className="relative" ref={notifRef}>
           <button
             onClick={handleNotifToggle}
-            className="relative w-10 h-10 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-200/50 flex items-center justify-center rounded-full text-slate-500 hover:text-primary hover:border-primary/30 transition-all group"
+            className="relative w-11 h-11 bg-white shadow-[0_10px_28px_rgba(58,75,150,0.10)] border border-[#dfe7ff] flex items-center justify-center rounded-full text-[#22376e] hover:text-[#3158d8] hover:border-[#8068ff]/40 transition-all group"
             title="Notifications"
           >
             <span className="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">notifications</span>
@@ -161,10 +161,10 @@ export default function Header({ sidebarCollapsed }) {
         {/* Profile */}
         <div className="relative" ref={popupRef}>
           <button
-            className="flex items-center gap-2 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-200/50 p-1 rounded-full hover:border-primary/30 transition-all group"
+            className="flex items-center gap-2 bg-white shadow-[0_10px_28px_rgba(58,75,150,0.10)] border border-[#dfe7ff] p-1 rounded-2xl hover:border-[#8068ff]/40 transition-all group"
             onClick={handleProfileToggle}
           >
-            <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-primary font-bold border border-white shadow-sm text-[10px] overflow-hidden transition-transform group-hover:scale-105">
+            <div className="w-8 h-8 rounded-xl bg-[#e9efff] flex items-center justify-center text-[#3158d8] font-black border border-white shadow-sm text-[10px] overflow-hidden transition-transform group-hover:scale-105">
               {user?.profileImage || user?.avatar ? (
                 <img src={user.profileImage || user.avatar} alt="" className="w-full h-full object-cover" />
               ) : (

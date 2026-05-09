@@ -31,7 +31,7 @@ export default function AdminConfig() {
   const mainContent = (
     <form onSubmit={handleSave} className="space-y-6">
       {/* Authentication & Security Protocols */}
-      <div className="workspace-card">
+      <div className="workspace-card theme-blue border-transparent">
         <h3 className="text-xs font-black text-bright-sky-900 uppercase tracking-widest mb-6 border-b border-bright-sky-50 pb-3 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm text-primary">security</span>
           Authentication Protocols
@@ -75,7 +75,7 @@ export default function AdminConfig() {
       </div>
 
       {/* Storage & Resource Limits */}
-      <div className="workspace-card">
+      <div className="workspace-card theme-orange border-transparent">
         <h3 className="text-xs font-black text-bright-sky-900 uppercase tracking-widest mb-6 border-b border-bright-sky-50 pb-3 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm text-indigo-500">cloud</span>
           Cloud Resource Management
@@ -93,12 +93,12 @@ export default function AdminConfig() {
       </div>
 
       {/* Critical System States */}
-      <div className="workspace-card border-rose-100 bg-rose-50/10">
+      <div className="workspace-card theme-purple border-transparent">
         <h3 className="text-xs font-black text-rose-800 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm">dangerous</span>
           Critical State Controls
         </h3>
-        <div className="flex items-center justify-between p-4 bg-white rounded-2xl border border-rose-100 shadow-sm">
+        <div className="flex items-center justify-between p-4  rounded-2xl border border-rose-100 shadow-sm theme-mint">
           <div>
             <p className="font-bold text-rose-900 text-xs uppercase tracking-tight">Emergency Maintenance Mode</p>
             <p className="text-[10px] text-bright-sky-700 font-medium">Terminate all non-admin sessions and block public access</p>
@@ -124,7 +124,7 @@ export default function AdminConfig() {
   const sidebarContent = (
     <>
       {/* System Information Panel */}
-      <div className="context-panel-card bg-bright-sky-900 text-white border-none">
+      <div className="context-panel-card theme-mint border-transparent">
         <h3 className="text-[10px] font-black opacity-60 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm">info</span>
           System Meta-Information
@@ -172,7 +172,7 @@ export default function AdminConfig() {
       </div>
 
       {/* Reliability & Backups */}
-      <div className="context-panel-card">
+      <div className="context-panel-card theme-blue border-transparent">
         <h3 className="text-[10px] font-black text-bright-sky-900 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm text-indigo-500">backup</span>
           Data Integrity
@@ -198,7 +198,7 @@ export default function AdminConfig() {
       </div>
 
       {/* Recent Config Changes */}
-      <div className="context-panel-card">
+      <div className="context-panel-card theme-orange border-transparent">
         <h3 className="text-[10px] font-black text-bright-sky-900 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm text-amber-500">history</span>
           Change Control Log

@@ -94,28 +94,28 @@ export default function AdminReports() {
     <div className="space-y-6">
       {/* High-Level KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="workspace-card">
+        <div className="workspace-card theme-blue border-transparent">
           <p className="text-micro text-bright-sky-700">Task Completion Rate</p>
           <p className="text-2xl font-black text-bright-sky-900 mt-1">94.2%</p>
           <p className="text-[10px] font-bold text-emerald-600 mt-2 flex items-center gap-1">
             <span className="material-symbols-outlined text-xs">trending_up</span> +2.1%
           </p>
         </div>
-        <div className="workspace-card">
+        <div className="workspace-card theme-orange border-transparent">
           <p className="text-micro text-bright-sky-700">System Productivity</p>
           <p className="text-2xl font-black text-bright-sky-900 mt-1">88.5</p>
           <p className="text-[10px] font-bold text-emerald-600 mt-2 flex items-center gap-1">
             <span className="material-symbols-outlined text-xs">trending_up</span> +5.4%
           </p>
         </div>
-        <div className="workspace-card">
+        <div className="workspace-card theme-purple border-transparent">
           <p className="text-micro text-bright-sky-700">Active User Base</p>
           <p className="text-2xl font-black text-bright-sky-900 mt-1">{kpis?.totalUsers || 124}</p>
           <p className="text-[10px] font-bold text-amber-500 mt-2 flex items-center gap-1">
             <span className="material-symbols-outlined text-xs">remove</span> Stable
           </p>
         </div>
-        <div className="workspace-card">
+        <div className="workspace-card theme-mint border-transparent">
           <p className="text-micro text-bright-sky-700">Project Delivery Rate</p>
           <p className="text-2xl font-black text-bright-sky-900 mt-1">76%</p>
           <p className="text-[10px] font-bold text-rose-500 mt-2 flex items-center gap-1">
@@ -127,7 +127,7 @@ export default function AdminReports() {
       {/* Main Analytics Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Weekly Productivity Trend */}
-        <div className="workspace-card">
+        <div className="workspace-card theme-blue border-transparent">
           <h3 className="text-xs font-black text-bright-sky-900 uppercase tracking-widest mb-6">Weekly Operational Trend</h3>
           <ResponsiveContainer width="100%" height={240}>
             <AreaChart data={trendData}>
@@ -160,7 +160,7 @@ export default function AdminReports() {
         </div>
 
         {/* Task Ecosystem Pie */}
-        <div className="workspace-card">
+        <div className="workspace-card theme-orange border-transparent">
           <h3 className="text-xs font-black text-bright-sky-900 uppercase tracking-widest mb-6">Task Distribution</h3>
           <div className="flex flex-col md:flex-row items-center gap-6">
             <div className="w-full h-48 md:w-1/2">
@@ -197,7 +197,7 @@ export default function AdminReports() {
       </div>
 
       {/* Top Performers Section */}
-      <div className="workspace-card">
+      <div className="workspace-card theme-purple border-transparent">
         <h3 className="text-xs font-black text-bright-sky-900 uppercase tracking-widest mb-6">Top System Contributors</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {topPerformers.slice(0, 3).map((p, i) => (
@@ -225,7 +225,7 @@ export default function AdminReports() {
   const sidebarContent = (
     <>
       {/* Operational Insights */}
-      <div className="context-panel-card bg-primary/5 border-primary/10">
+      <div className="context-panel-card theme-mint border-transparent">
         <h3 className="text-[10px] font-black text-primary uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm">lightbulb</span>
           Intelligent Insights
@@ -247,7 +247,7 @@ export default function AdminReports() {
       </div>
 
       {/* Report Filtering Panel */}
-      <div className="context-panel-card">
+      <div className="context-panel-card theme-blue border-transparent">
         <h3 className="text-[10px] font-black text-bright-sky-900 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm">tune</span>
           Analysis Scope
@@ -287,7 +287,7 @@ export default function AdminReports() {
       </div>
 
       {/* Export Controls */}
-      <div className="context-panel-card">
+      <div className="context-panel-card theme-orange border-transparent">
         <h3 className="text-[10px] font-black text-bright-sky-900 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-bright-sky-700 text-sm">share</span>
           Export Protocol

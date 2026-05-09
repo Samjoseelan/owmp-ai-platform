@@ -111,7 +111,7 @@ export default function AdminUsers() {
   const mainContent = (
     <div className="space-y-4">
       {/* Search & Filters Bar */}
-      <div className="workspace-card density-tight flex flex-col md:flex-row gap-4 items-center justify-between">
+      <div className="workspace-card theme-purple border-transparent">
         <div className="relative w-full md:w-96">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-bright-sky-700 text-lg">search</span>
           <input 
@@ -138,7 +138,7 @@ export default function AdminUsers() {
       </div>
 
       {/* Dense User Table */}
-      <div className="workspace-card p-0 overflow-hidden">
+      <div className="workspace-card theme-mint border-transparent">
         <div className="overflow-x-auto">
           <table className="w-full table-dense">
             <thead>
@@ -210,7 +210,7 @@ export default function AdminUsers() {
   const sidebarContent = (
     <>
       {/* User Statistics */}
-      <div className="context-panel-card">
+      <div className="context-panel-card theme-blue border-transparent">
         <h3 className="text-[10px] font-black text-bright-sky-900 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-primary text-sm">analytics</span>
           Identity Metrics
@@ -245,7 +245,7 @@ export default function AdminUsers() {
       </div>
 
       {/* Pending Approvals */}
-      <div className="context-panel-card border-amber-100 bg-amber-50/30">
+      <div className="context-panel-card theme-orange border-transparent">
         <h3 className="text-[10px] font-black text-amber-800 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm">approval</span>
           Pending Provisioning
@@ -272,7 +272,7 @@ export default function AdminUsers() {
       </div>
 
       {/* Recently Provisioned */}
-      <div className="context-panel-card">
+      <div className="context-panel-card theme-purple border-transparent">
         <h3 className="text-[10px] font-black text-bright-sky-900 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-emerald-500 text-sm">history</span>
           Recent Provisioning

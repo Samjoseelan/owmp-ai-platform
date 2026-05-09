@@ -63,7 +63,7 @@ export default function HRPerformance() {
             
             {/* KPI Grid */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 shrink-0">
-              <div className="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm flex flex-col justify-between">
+              <div className="rounded-2xl border border-transparent p-5 shadow-sm flex flex-col justify-between theme-purple">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Cohort Average</span>
                   <span className="material-symbols-outlined text-emerald-500">trending_up</span>
@@ -73,7 +73,7 @@ export default function HRPerformance() {
                   <span className="text-sm font-bold text-slate-400 mb-1">/ 10</span>
                 </div>
               </div>
-              <div className="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm">
+              <div className="rounded-2xl border border-transparent p-5 shadow-sm theme-mint">
                 <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-indigo-500 text-[14px]">social_leaderboard</span> Top Performers
                 </h3>
@@ -87,7 +87,7 @@ export default function HRPerformance() {
                   {stats.topInterns.length === 0 && <p className="text-[10px] text-slate-400">No data</p>}
                 </div>
               </div>
-              <div className="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm">
+              <div className="rounded-2xl border border-transparent p-5 shadow-sm theme-blue">
                 <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-rose-500 text-[14px]">priority_high</span> Needs Attention
                 </h3>
@@ -104,7 +104,7 @@ export default function HRPerformance() {
             </div>
 
             {/* Evaluation Matrix */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm flex-1 flex flex-col min-h-0">
+            <div className="rounded-3xl border border-transparent shadow-sm flex-1 flex flex-col min-h-0 theme-orange">
                 <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
                     <h3 className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                         <span className="material-symbols-outlined text-primary text-[16px]">assessment</span> Evaluation Matrix
@@ -149,7 +149,7 @@ export default function HRPerformance() {
           <div className="w-full xl:w-80 flex flex-col gap-6 shrink-0 overflow-y-auto custom-scrollbar pr-1">
             
             {/* PM Feedback Feed */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-5 flex-1 min-h-0 flex flex-col">
+            <div className="rounded-3xl border border-transparent shadow-sm p-5 flex-1 min-h-0 flex flex-col theme-purple">
               <h3 className="text-[10px] font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-1.5 shrink-0">
                 <span className="material-symbols-outlined text-amber-500 text-[16px]">forum</span> PM Feedback Feed
               </h3>

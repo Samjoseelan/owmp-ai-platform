@@ -113,7 +113,7 @@ export default function AdminPayments() {
     <div className="space-y-6">
       {/* Finance Summary Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="workspace-card bg-bright-sky-900 text-white border-none shadow-xl shadow-bright-sky-100 flex flex-col justify-between h-[140px] relative overflow-hidden group">
+        <div className="workspace-card theme-blue border-transparent">
           <div className="relative z-10">
             <p className="text-micro opacity-60">Consolidated Disbursements</p>
             <p className="text-3xl font-black mt-1">₹{mockRevenueStats.totalPaid.toLocaleString()}</p>
@@ -135,7 +135,7 @@ export default function AdminPayments() {
           <div className="absolute top-[-20%] right-[-10%] w-32 h-32 bg-white/5 rounded-full blur-3xl pointer-events-none" />
         </div>
 
-        <div className="workspace-card flex flex-col justify-between h-[140px]">
+        <div className="workspace-card theme-orange border-transparent">
           <div>
             <p className="text-micro text-bright-sky-700">Pending Authorization</p>
             <p className="text-3xl font-black text-amber-500 mt-1">₹{mockRevenueStats.pending.toLocaleString()}</p>
@@ -151,7 +151,7 @@ export default function AdminPayments() {
           </div>
         </div>
 
-        <div className="workspace-card flex flex-col justify-between h-[140px]">
+        <div className="workspace-card theme-purple border-transparent">
           <div>
             <p className="text-micro text-bright-sky-700">Overdue Liabilities</p>
             <p className="text-3xl font-black text-rose-500 mt-1">₹{mockRevenueStats.overdue.toLocaleString()}</p>
@@ -171,7 +171,7 @@ export default function AdminPayments() {
           </div>
         </div>
 
-        <div className="workspace-card flex flex-col justify-between h-[140px] border-dashed border-2 bg-bright-sky-50/30">
+        <div className="workspace-card theme-mint border-transparent">
           <div>
             <p className="text-micro text-bright-sky-700">Operational ROI</p>
             <p className="text-3xl font-black text-indigo-600 mt-1">24.8%</p>
@@ -184,7 +184,7 @@ export default function AdminPayments() {
       </div>
 
       {/* Transactions Management Feed */}
-      <div className="workspace-card p-0 overflow-hidden">
+      <div className="workspace-card theme-blue border-transparent">
         <div className="px-6 py-4 border-b border-bright-sky-50 flex items-center justify-between bg-bright-sky-50/30">
           <h3 className="text-xs font-black text-bright-sky-900 uppercase tracking-widest">
             {filterMode === 'delinquency' ? 'Delinquency & High-Risk Ledger' : 'Master Transaction Ledger'}
@@ -255,7 +255,7 @@ export default function AdminPayments() {
   const sidebarContent = (
     <>
       {/* Finance Alerts */}
-      <div className="context-panel-card bg-amber-50 border-amber-100">
+      <div className="context-panel-card theme-orange border-transparent">
         <h3 className="text-[10px] font-black text-amber-800 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm">notifications_active</span>
           Critical Finance Alerts
@@ -273,7 +273,7 @@ export default function AdminPayments() {
       </div>
 
       {/* Upcoming Payouts Schedule */}
-      <div className="context-panel-card">
+      <div className="context-panel-card theme-purple border-transparent">
         <h3 className="text-[10px] font-black text-bright-sky-900 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm text-indigo-500">event_upcoming</span>
           Upcoming Payout Cycles
@@ -299,7 +299,7 @@ export default function AdminPayments() {
       </div>
 
       {/* Quick Insights */}
-      <div className="context-panel-card">
+      <div className="context-panel-card theme-mint border-transparent">
         <h3 className="text-[10px] font-black text-bright-sky-900 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm text-emerald-500">account_balance</span>
           Financial Snapshot

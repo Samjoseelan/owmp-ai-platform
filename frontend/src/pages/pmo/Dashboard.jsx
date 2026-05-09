@@ -177,28 +177,28 @@ export default function PMODashboard() {
     <div className="space-y-6">
       {/* KPI Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="workspace-card">
+        <div className="workspace-card theme-mint border-transparent">
           <p className="text-micro text-bright-sky-700">Active Execution</p>
           <div className="flex items-center justify-between mt-1">
             <span className="text-2xl font-black text-bright-sky-900">{stats.activeProjects.length}</span>
             <span className="material-symbols-outlined text-primary">account_tree</span>
           </div>
         </div>
-        <div className="workspace-card border-rose-100 shadow-rose-100/20">
+        <div className="workspace-card theme-blue border-transparent">
           <p className="text-micro text-rose-500">Overdue Liabilities</p>
           <div className="flex items-center justify-between mt-1">
             <span className="text-2xl font-black text-rose-600">{stats.overdueTasks.length}</span>
             <span className="material-symbols-outlined text-rose-500">warning</span>
           </div>
         </div>
-        <div className="workspace-card border-amber-100">
+        <div className="workspace-card theme-orange border-transparent">
           <p className="text-micro text-amber-600">Immediate Deadlines</p>
           <div className="flex items-center justify-between mt-1">
             <span className="text-2xl font-black text-amber-600">{stats.dueToday.length}</span>
             <span className="material-symbols-outlined text-amber-500">today</span>
           </div>
         </div>
-        <div className="workspace-card border-emerald-100">
+        <div className="workspace-card theme-purple border-transparent">
           <p className="text-micro text-emerald-600">Throughput Velocity</p>
           <div className="flex items-center justify-between mt-1">
             <span className="text-2xl font-black text-emerald-600">{stats.completedTasks.length}</span>
@@ -208,7 +208,7 @@ export default function PMODashboard() {
       </div>
 
       {/* Active Projects Execution */}
-      <div className="workspace-card p-0 overflow-hidden">
+      <div className="workspace-card theme-mint border-transparent">
         <div className="px-6 py-4 border-b border-bright-sky-50 flex items-center justify-between bg-bright-sky-50/30">
           <h3 className="text-[11px] font-black text-bright-sky-900 uppercase tracking-widest flex items-center gap-2">
             <span className="material-symbols-outlined text-primary text-base">trending_up</span> Critical Project Paths
@@ -240,7 +240,7 @@ export default function PMODashboard() {
       </div>
 
       {/* Sprint Activity - Fixed Visibility & Density */}
-      <div className="workspace-card p-0 overflow-hidden flex flex-col min-h-[400px]">
+      <div className="workspace-card theme-blue border-transparent">
         <div className="px-6 py-4 border-b border-bright-sky-50 flex items-center justify-between bg-bright-sky-50/30">
           <h3 className="text-[11px] font-black text-bright-sky-900 uppercase tracking-widest flex items-center gap-2">
             <span className="material-symbols-outlined text-primary text-base">assignment</span> Operational Sprint Feed
@@ -292,7 +292,7 @@ export default function PMODashboard() {
   const sidebarContent = (
     <>
       {/* Rapid Controls */}
-      <div className="context-panel-card bg-primary/5 border-primary/10">
+      <div className="context-panel-card theme-orange border-transparent">
         <h3 className="text-[10px] font-black text-primary uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-base">bolt</span> High-Velocity Actions
         </h3>
@@ -316,7 +316,7 @@ export default function PMODashboard() {
 
       {/* Delivery Risks */}
       {(stats.overdueTasks.length > 0 || stats.blockedTasks.length > 0) && (
-        <div className="context-panel-card border-rose-100 bg-rose-50/20">
+        <div className="context-panel-card theme-purple border-transparent">
           <h3 className="text-[10px] font-black text-rose-800 uppercase tracking-widest mb-4 flex items-center gap-2">
             <span className="material-symbols-outlined text-base">gpp_bad</span> Operational Risks
           </h3>
@@ -346,7 +346,7 @@ export default function PMODashboard() {
       )}
 
       {/* Upcoming Milestones */}
-      <div className="context-panel-card">
+      <div className="context-panel-card theme-mint border-transparent">
         <h3 className="text-[10px] font-black text-bright-sky-900 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-amber-500 text-base">flag_circle</span> Strategic Milestones
         </h3>

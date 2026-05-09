@@ -9,9 +9,24 @@ import { downloadFile } from '../../utils/downloadFile';
 
 const CATEGORIES = ['NDA', 'Offer Letter', 'ID Proof', 'Report', 'Certificate', 'Other'];
 
+const FOLDER_COLORS = [
+  { back: 'bg-[#85BCA8]', front: 'bg-[#96C8B4]' }, // Teal/Sage
+  { back: 'bg-[#7CB9E4]', front: 'bg-[#8ACBF1]' }, // Sky Blue
+  { back: 'bg-[#9B9BD1]', front: 'bg-[#A6AAD8]' }, // Lavender
+  { back: 'bg-[#DF99A7]', front: 'bg-[#EAAFBD]' }, // Blush Pink
+  { back: 'bg-[#E6B194]', front: 'bg-[#F0BDA2]' }, // Peach
+  { back: 'bg-[#E6D08E]', front: 'bg-[#EFDD9B]' }, // Soft Yellow
+  { back: 'bg-[#A8D1D1]', front: 'bg-[#BCE1E1]' }, // Light Mint
+  { back: 'bg-[#B4C5E4]', front: 'bg-[#C4D3EE]' }, // Periwinkle
+];
+
+const getFolderColor = (id) => FOLDER_COLORS[(id?.charCodeAt(0) || 0) % FOLDER_COLORS.length];
+
 export default function HRDocuments() {
   const [docs, setDocs] = useState([]);
   const [interns, setInterns] = useState([]);
+  const [selectedIntern, setSelectedIntern] = useState(null);
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [uploadModal, setUploadModal] = useState(false);
   const [form, setForm] = useState({ userId: '', name: '', category: 'Other' });
@@ -92,7 +107,10 @@ export default function HRDocuments() {
             <h1 className="font-headline font-bold text-2xl text-slate-900 tracking-tight">Document Vault</h1>
             <p className="text-slate-500 text-sm mt-0.5">Secure storage for compliance, contracts, and reports</p>
           </div>
-          <button onClick={() => setUploadModal(true)} className="mt-3 sm:mt-0 btn-primary px-5 py-2.5 text-sm flex items-center gap-2">
+          <button 
+            onClick={() => { setForm(p => ({ ...p, userId: '' })); setUploadModal(true); }} 
+            className="mt-3 sm:mt-0 btn-primary px-5 py-2.5 text-sm flex items-center gap-2"
+          >
             <span className="material-symbols-outlined text-base">cloud_upload</span> Upload Document
           </button>
         </div>
@@ -101,37 +119,98 @@ export default function HRDocuments() {
           
           {/* Main Workspace Area */}
           <div className="flex-1 flex flex-col gap-6 overflow-y-auto custom-scrollbar pr-1 min-w-0">
-            
-            {/* Category Folders */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 shrink-0">
-              {[
-                { name: 'Offer Letters', icon: 'mail', cat: 'Offer Letter', color: 'blue' },
-                { name: 'ID Proofs', icon: 'badge', cat: 'ID Proof', color: 'indigo' },
-                { name: 'Reports', icon: 'analytics', cat: 'Report', color: 'teal' },
-                { name: 'Contracts/NDAs', icon: 'gavel', cat: 'NDA', color: 'amber' },
-              ].map((folder, i) => (
-                <div key={i} className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer group">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className={`w-10 h-10 rounded-xl bg-${folder.color}-50 text-${folder.color}-600 flex items-center justify-center border border-${folder.color}-100 group-hover:scale-110 transition-transform`}>
-                      <span className="material-symbols-outlined text-[22px]">{folder.icon}</span>
-                    </div>
-                    <span className="text-[10px] font-black text-slate-400 bg-slate-50 px-2 py-1 rounded-lg">{stats.categories[folder.cat] || 0} Files</span>
+            {!selectedIntern ? (
+              <>
+                {/* Search and Filters */}
+                <div className="flex items-center justify-between shrink-0 bg-white p-4 rounded-[2rem] border border-slate-100 shadow-sm">
+                  <div className="relative flex-1 max-w-md">
+                    <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+                    <input 
+                      type="text" 
+                      placeholder="Search intern folders..." 
+                      value={search}
+                      onChange={e => setSearch(e.target.value)}
+                      className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border-none rounded-xl text-xs font-medium focus:ring-2 focus:ring-primary/20 outline-none"
+                    />
                   </div>
-                  <h3 className="font-bold text-slate-800 text-[13px]">{folder.name}</h3>
+                  <div className="text-[11px] font-bold text-slate-400 uppercase tracking-widest pl-4 pr-2">
+                    {interns.filter(i => i.name.toLowerCase().includes(search.toLowerCase())).length} Folders
+                  </div>
                 </div>
-              ))}
-            </div>
 
-            {/* Recent Uploads Grid */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-sm flex-1 flex flex-col min-h-0">
-                <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-                    <h3 className="text-[11px] font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                        <span className="material-symbols-outlined text-primary text-[16px]">folder_special</span> Recent Uploads
-                    </h3>
+                {/* Folder Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 shrink-0 pb-6">
+                  {interns.filter(i => i.name.toLowerCase().includes(search.toLowerCase())).map(intern => {
+                    const colors = getFolderColor(intern._id);
+                    const docCount = docs.filter(d => d.user?._id === intern._id).length;
+                    
+                    return (
+                      <div key={intern._id} onClick={() => setSelectedIntern(intern)} className="flex flex-col group cursor-pointer">
+                        {/* Folder Visual */}
+                        <div className="relative w-full aspect-[5/4] mb-4">
+                          {/* Back Tab */}
+                          <div className={`absolute left-0 top-0 w-1/3 h-6 ${colors.back} rounded-t-xl transition-transform group-hover:-translate-y-1 shadow-sm`} />
+                          {/* Back Body */}
+                          <div className={`absolute left-0 top-3 w-full h-[calc(100%-12px)] ${colors.back} rounded-b-2xl rounded-tr-2xl shadow-sm`} />
+                          {/* Front Layer */}
+                          <div className={`absolute left-0 top-5 w-full h-[calc(100%-20px)] ${colors.front} rounded-2xl shadow-sm transition-transform group-hover:rotate-[-2deg] origin-bottom-left border border-white/20 p-4 flex flex-col justify-between overflow-hidden`} >
+                            <div className="flex justify-end">
+                                <div className="bg-white/30 backdrop-blur-sm px-2 py-1 rounded-lg text-[10px] font-black text-white/90 shadow-sm border border-white/20">
+                                  {docCount} Files
+                                </div>
+                            </div>
+                            <div className="absolute -bottom-4 -right-4 text-white/10 group-hover:text-white/20 transition-colors">
+                              <span className="material-symbols-outlined text-[80px]">folder</span>
+                            </div>
+                          </div>
+                        </div>
+                        {/* Folder Info */}
+                        <div className="text-center px-2">
+                          <h3 className="font-bold text-slate-800 text-[13px] truncate">{intern.name}</h3>
+                          <p className="text-[10px] font-bold text-slate-400 mt-0.5 uppercase tracking-widest truncate">Intern</p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  {interns.filter(i => i.name.toLowerCase().includes(search.toLowerCase())).length === 0 && (
+                    <div className="col-span-full text-center py-12">
+                      <span className="material-symbols-outlined text-4xl text-slate-200 mb-2 block">folder_off</span>
+                      <p className="text-sm font-bold text-slate-500">No folders found matching "{search}"</p>
+                    </div>
+                  )}
                 </div>
-                <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
+              </>
+            ) : (
+              <>
+                {/* Selected Intern View */}
+                <div className="flex items-center justify-between shrink-0 bg-white p-4 rounded-[2rem] border border-slate-100 shadow-sm theme-blue animate-in fade-in duration-300">
+                  <div className="flex items-center gap-4">
+                    <button onClick={() => setSelectedIntern(null)} className="w-10 h-10 rounded-xl bg-slate-50 text-slate-600 flex items-center justify-center hover:bg-slate-100 transition-colors shadow-sm">
+                      <span className="material-symbols-outlined text-xl">arrow_back</span>
+                    </button>
+                    <div>
+                      <h2 className="text-lg font-bold text-slate-900">{selectedIntern.name}'s Vault</h2>
+                      <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-0.5">
+                        {docs.filter(d => d.user?._id === selectedIntern._id).length} Documents
+                      </p>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => {
+                        setForm(p => ({ ...p, userId: selectedIntern._id }));
+                        setUploadModal(true);
+                    }} 
+                    className="btn-primary px-4 py-2 text-xs flex items-center gap-2"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">add</span> Add File
+                  </button>
+                </div>
+
+                {/* Intern's Files Grid */}
+                <div className="rounded-3xl border border-transparent shadow-sm flex-1 flex flex-col min-h-0 theme-mint bg-white animate-in fade-in duration-500">
+                  <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        {docs.map(d => (
+                        {docs.filter(d => d.user?._id === selectedIntern._id).map(d => (
                             <div key={d._id} className="bg-slate-50 rounded-2xl border border-slate-200 p-5 hover:border-primary/40 transition-colors group relative">
                                 {d.status === 'pending' && <span className="absolute top-3 right-3 w-2.5 h-2.5 bg-rose-500 rounded-full shadow-sm shadow-rose-500/50"></span>}
                                 <div className="flex items-start justify-between mb-3">
@@ -143,7 +222,7 @@ export default function HRDocuments() {
                                     </button>
                                 </div>
                                 <h3 className="font-bold text-slate-900 text-xs mb-1 truncate pr-4" title={d.name}>{d.name}</h3>
-                                <p className="text-[10px] font-medium text-slate-500 mb-4 truncate">{d.user?.name} · {d.category}</p>
+                                <p className="text-[10px] font-medium text-slate-500 mb-4 truncate">{d.category}</p>
                                 <div className="flex items-center justify-between pt-3 border-t border-slate-200/60">
                                     <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">{d.size} · {format(new Date(d.createdAt), 'MMM d')}</span>
                                     <button 
@@ -159,31 +238,24 @@ export default function HRDocuments() {
                                     <div className="absolute inset-0 bg-white/95 backdrop-blur-[2px] rounded-2xl flex flex-col items-center justify-center p-4 z-20 animate-in fade-in zoom-in duration-200">
                                         <p className="text-[11px] font-bold text-slate-800 mb-3">Delete this file?</p>
                                         <div className="flex gap-2">
-                                            <button 
-                                                onClick={() => setDeletingId(null)}
-                                                className="px-3 py-1.5 rounded-lg text-[10px] font-bold text-slate-500 hover:bg-slate-100 transition-colors"
-                                            >
-                                                CANCEL
-                                            </button>
-                                            <button 
-                                                onClick={() => deleteDoc(d._id)}
-                                                className="px-3 py-1.5 rounded-lg text-[10px] font-bold bg-rose-500 text-white hover:bg-rose-600 transition-colors shadow-sm shadow-rose-200"
-                                            >
-                                                DELETE
-                                            </button>
+                                            <button onClick={() => setDeletingId(null)} className="px-3 py-1.5 rounded-lg text-[10px] font-bold text-slate-500 hover:bg-slate-100 transition-colors">CANCEL</button>
+                                            <button onClick={() => deleteDoc(d._id)} className="px-3 py-1.5 rounded-lg text-[10px] font-bold bg-rose-500 text-white hover:bg-rose-600 transition-colors shadow-sm shadow-rose-200">DELETE</button>
                                         </div>
                                     </div>
                                 )}
                             </div>
                         ))}
-                        {docs.length === 0 && <div className="col-span-full text-center py-12">
-                            <span className="material-symbols-outlined text-4xl text-slate-200 mb-2 block">inventory_2</span>
-                            <p className="text-sm font-bold text-slate-500">Vault is empty.</p>
-                        </div>}
+                        {docs.filter(d => d.user?._id === selectedIntern._id).length === 0 && (
+                          <div className="col-span-full text-center py-12">
+                              <span className="material-symbols-outlined text-4xl text-slate-200 mb-2 block">folder_open</span>
+                              <p className="text-sm font-bold text-slate-500">Folder is empty.</p>
+                          </div>
+                        )}
                     </div>
+                  </div>
                 </div>
-            </div>
-
+              </>
+            )}
           </div>
 
           {/* Right Sidebar Area - Context Panel */}
@@ -192,7 +264,7 @@ export default function HRDocuments() {
             {/* Pending Documents */}
             {stats.pending > 0 && (
                 <div className="bg-white rounded-[2rem] border border-slate-100 shadow-sm p-6 shrink-0">
-                    <div className="bg-white rounded-2xl border border-slate-100 p-3 mb-5 flex items-center gap-3 shadow-sm shadow-slate-200/50">
+                    <div className="rounded-2xl border border-transparent p-3 mb-5 flex items-center gap-3 shadow-sm shadow-slate-200/50 theme-blue">
                         <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-500 flex items-center justify-center border border-rose-100">
                             <span className="material-symbols-outlined text-[18px]">pending_actions</span>
                         </div>
@@ -218,7 +290,7 @@ export default function HRDocuments() {
 
             {/* Templates */}
             <div className="bg-white rounded-[2rem] border border-slate-100 shadow-sm p-6 shrink-0">
-                <div className="bg-white rounded-2xl border border-slate-100 p-3 mb-5 flex items-center gap-3 shadow-sm shadow-slate-200/50">
+                <div className="rounded-2xl border border-transparent p-3 mb-5 flex items-center gap-3 shadow-sm shadow-slate-200/50 theme-orange">
                     <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-500 flex items-center justify-center border border-indigo-100">
                         <span className="material-symbols-outlined text-[18px]">content_copy</span>
                     </div>

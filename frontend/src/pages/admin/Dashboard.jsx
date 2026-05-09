@@ -16,7 +16,7 @@ function StatCard({ label, value, subValue, icon, color }) {
   };
 
   return (
-    <div className="workspace-card group hover:border-primary/30 transition-all">
+    <div className="workspace-card theme-purple border-transparent">
       <div className="flex items-start justify-between">
         <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${colors[color]}`}>
           <span className="material-symbols-outlined text-[20px]">{icon}</span>
@@ -72,7 +72,7 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Activity Feed */}
-        <div className="workspace-card">
+        <div className="workspace-card theme-mint border-transparent">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-xs font-black text-bright-sky-900 uppercase tracking-widest flex items-center gap-2">
               <span className="material-symbols-outlined text-primary text-sm">history</span>
@@ -102,7 +102,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* System Health Status */}
-        <div className="workspace-card">
+        <div className="workspace-card theme-blue border-transparent">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-xs font-black text-bright-sky-900 uppercase tracking-widest flex items-center gap-2">
               <span className="material-symbols-outlined text-emerald-500 text-sm">dns</span>
@@ -135,7 +135,7 @@ export default function AdminDashboard() {
   const sidebarContent = (
     <>
       {/* Operational Alerts */}
-      <div className="context-panel-card bg-rose-50/50 border-rose-100">
+      <div className="context-panel-card theme-orange border-transparent">
         <h3 className="text-[10px] font-black text-rose-800 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-sm">priority_high</span>
           Operational Alerts
@@ -154,7 +154,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Quick Access Actions */}
-      <div className="context-panel-card">
+      <div className="context-panel-card theme-purple border-transparent">
         <h3 className="text-[10px] font-black text-bright-sky-900 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-primary text-sm">bolt</span>
           Command Actions
@@ -175,7 +175,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Resource Utilization */}
-      <div className="context-panel-card">
+      <div className="context-panel-card theme-mint border-transparent">
         <h3 className="text-[10px] font-black text-bright-sky-900 uppercase tracking-widest mb-4 flex items-center gap-2">
           <span className="material-symbols-outlined text-amber-500 text-sm">pie_chart</span>
           Resource Usage
